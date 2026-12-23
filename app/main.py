@@ -1,17 +1,18 @@
+import sqlite3
 from contextlib import asynccontextmanager
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
 from typing import Annotated, Literal
 
-from fastapi import Depends, FastAPI, Query, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import AfterValidator, BaseModel, Field, model_validator
 
 from . import operations as ops
-from . import reports, seed, sync
+from . import demo, reports, seed, sync
 from .db import connect, transaction
 
 STATIC = Path(__file__).parent / "static"
@@ -20,14 +21,22 @@ STATIC = Path(__file__).parent / "static"
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     seed.ensure()
+    if demo.enabled():
+        demo.start()
     yield
 
 
 app = FastAPI(title="EXPIM: управленческая аналитика", lifespan=lifespan)
 
 
-def get_db():
-    con = connect()
+def get_db(request: Request):
+    if demo.enabled():
+        visitor = request.cookies.get(demo.COOKIE)
+        if not demo.is_visitor(visitor):
+            raise HTTPException(403, "Откройте главную страницу: демо создаёт копию данных для браузера с включёнными cookie.")
+        con = demo.open_copy(visitor)
+    else:
+        con = connect()
     try:
         yield con
     finally:
@@ -137,6 +146,13 @@ async def rejected(_: Request, exc: ops.OperationError):
                         status_code=404 if isinstance(exc, ops.NotFoundError) else 409)
 
 
+@app.exception_handler(sqlite3.OperationalError)
+async def database_error(_: Request, exc: sqlite3.OperationalError):
+    if demo.enabled() and exc.sqlite_errorcode == sqlite3.SQLITE_FULL:
+        return JSONResponse({"detail": "Копия демо заполнена. Верните исходные данные."}, status_code=409)
+    raise exc
+
+
 @app.get("/api/directories")
 def get_directories(db: Db):
     return reports.directories(db)
@@ -217,9 +233,23 @@ def delete_operation(db: Db, table: Literal["receipts", "sales", "returns"], row
         ops.delete_operation(db, table, row_id)
 
 
+@app.post("/api/demo/reset", status_code=204)
+def post_demo_reset(db: Db):
+    if not demo.enabled():
+        raise HTTPException(404, "Доступно только в демо-режиме.")
+    demo.reset(db)
+
+
 @app.get("/")
-def index():
-    return FileResponse(STATIC / "index.html")
+def index(request: Request):
+    if not demo.enabled():
+        return FileResponse(STATIC / "index.html")
+    page = (STATIC / "index.html").read_text(encoding="utf-8")
+    response = HTMLResponse(page.replace("<body>", '<body class="demo">', 1),
+                            headers={"X-Robots-Tag": "noindex", "Cache-Control": "no-store"})
+    if not demo.is_visitor(request.cookies.get(demo.COOKIE)):
+        response.set_cookie(demo.COOKIE, demo.new_visitor(), httponly=True, samesite="lax")
+    return response
 
 
 app.mount("/static", StaticFiles(directory=STATIC), name="static")

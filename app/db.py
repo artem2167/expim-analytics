@@ -32,6 +32,7 @@ def transaction(con: sqlite3.Connection):
     try:
         yield con
     except BaseException:
-        con.execute("ROLLBACK")
+        if con.in_transaction:  # при переполнении SQLite откатывает сам
+            con.execute("ROLLBACK")
         raise
     con.execute("COMMIT")

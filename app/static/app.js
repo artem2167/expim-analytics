@@ -467,6 +467,12 @@ document.addEventListener("click", async (e) => {
       toast(r.created || r.updated ? `Загружено: новых ${r.created}, изменено ${r.updated}. Что сдвинулось, видно в «Изменениях».`
         : "Новых данных нет, показатели не изменились.");
     }
+    else if (el.id === "demo-reset") {
+      if (!confirm("Вернуть исходные данные задания? Ваши изменения в демо удалятся.")) return;
+      await api("/demo/reset", { method: "POST" });
+      await render();
+      toast("Исходные данные возвращены.");
+    }
     else if ("close" in d) el.closest("dialog").close();
     else if (d.preset) {
       [period.date_from.value, period.date_to.value] = presetDates(d.preset);

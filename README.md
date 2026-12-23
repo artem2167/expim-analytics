@@ -37,6 +37,7 @@ python3 -m venv .venv
 |---|---|
 | Вернуть исходные данные, введённые операции удалятся | `.venv\Scripts\python -m app --reset` |
 | Запустить на другом порту | `.venv\Scripts\python -m app --port 8080` |
+| Показать другим по сети: у каждого посетителя своя копия данных | `.venv\Scripts\python -m app --demo` |
 | Запустить тесты | `.venv\Scripts\python -m pytest` |
 
 ## Где что лежит
@@ -48,7 +49,8 @@ python3 -m venv .venv
 | №2. Возвраты, пересчёт, журнал изменений | [app/operations.py](app/operations.py) |
 | №2. Имитация загрузки из Ozon и WB | [app/sync.py](app/sync.py), [app/marketplaces/](app/marketplaces) |
 | №2. SQL-запросы отчётности | [report_pnl.sql](app/sql/report_pnl.sql), [report_trend.sql](app/sql/report_trend.sql), [report_stock.sql](app/sql/report_stock.sql), представление в [schema.sql](app/sql/schema.sql) |
-| №2. Тесты (79) | [tests/](tests) |
+| Публичный показ | [app/demo.py](app/demo.py), [amvera.yaml](amvera.yaml) |
+| №2. Тесты (89) | [tests/](tests) |
 | №3. Ответы | [docs/ANSWERS.md](docs/ANSWERS.md) |
 
 ## Контрольные цифры
@@ -85,7 +87,7 @@ python3 -m venv .venv
 
 1. Настоящие API Ozon и WB: формат ответов в прототипе упрощённый и условный.
 2. Расходы без привязки к продаже: хранение, штрафы, налоги.
-3. Вход по паролю и роли. Сейчас программа доступна только с этого компьютера.
+3. Вход по паролю и роли. Обычный запуск доступен только с этого компьютера; `--demo` открывает доступ по сети, но данные там временные.
 4. PostgreSQL, миграции и CI. Сейчас при смене версии базу нужно создать заново через `--reset`.
 5. Закрытие месяца и дневные агрегаты для больших объёмов.
 6. Изменение операции: сейчас удалить и добавить заново.

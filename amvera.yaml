@@ -1,0 +1,11 @@
+meta:
+  environment: python
+  toolchain:
+    name: pip
+    version: "3.11"
+build:
+  requirementsPath: requirements.txt
+run:
+  command: python -m app --demo --port 8080
+  persistenceMount: /data   # не используется: копии посетителей живут до перезапуска
+  containerPort: 8080
