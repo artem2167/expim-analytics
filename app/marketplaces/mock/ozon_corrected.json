@@ -1,0 +1,94 @@
+{
+  "result": {
+    "postings": [
+      {
+        "posting_number": "OZ-1001",
+        "status": "delivered",
+        "delivered_at": "2026-12-05T09:15:00Z",
+        "products": [
+          {
+            "sku": 501,
+            "name": "Товар А",
+            "quantity": 2,
+            "price": "1500.00",
+            "commission": "360.00",
+            "logistics": "100.00",
+            "ads": "150.00"
+          }
+        ]
+      },
+      {
+        "posting_number": "OZ-1003",
+        "status": "delivered",
+        "delivered_at": "2026-12-07T14:40:00Z",
+        "products": [
+          {
+            "sku": 502,
+            "name": "Товар Б",
+            "quantity": 2,
+            "price": "1200.00",
+            "commission": "240.00",
+            "logistics": "120.00",
+            "ads": "80.00"
+          }
+        ]
+      },
+      {
+        "posting_number": "OZ-1010",
+        "status": "delivered",
+        "delivered_at": "2026-12-08T22:30:00Z",
+        "products": [
+          {
+            "sku": 501,
+            "name": "Товар А",
+            "quantity": 1,
+            "price": "1550.00",
+            "commission": "155.00",
+            "logistics": "60.00",
+            "ads": "0.00"
+          },
+          {
+            "sku": 502,
+            "name": "Товар Б",
+            "quantity": 1,
+            "price": "1250.00",
+            "commission": "125.00",
+            "logistics": "60.00",
+            "ads": "40.00"
+          }
+        ]
+      },
+      {
+        "posting_number": "OZ-1011",
+        "status": "delivered",
+        "delivered_at": "2026-12-11T11:00:00Z",
+        "products": [
+          {
+            "sku": 777,
+            "name": "Товар В, новый",
+            "quantity": 1,
+            "price": "900.00",
+            "commission": "90.00",
+            "logistics": "50.00",
+            "ads": "0.00"
+          }
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "return_id": "R-55",
+        "posting_number": "OZ-1003",
+        "sku": 502,
+        "name": "Товар Б",
+        "returned_at": "2026-12-10T08:00:00Z",
+        "quantity": 1,
+        "refund": "1200.00",
+        "commission_refund": "120.00",
+        "logistics": "60.00",
+        "condition": "good"
+      }
+    ],
+    "sales_total": "9100.00"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "rows": [
+    {
+      "srid": "wb-7001",
+      "nmId": 88001,
+      "subject": "Товар А",
+      "docTypeName": "Продажа",
+      "saleDt": "2026-12-06",
+      "quantity": 1,
+      "retailPrice": 1500,
+      "commissionRub": 150,
+      "deliveryRub": 50,
+      "promoRub": 100,
+      "isCancel": false
+    },
+    {
+      "srid": "wb-7002",
+      "nmId": 88002,
+      "subject": "Товар Б",
+      "docTypeName": "Продажа",
+      "saleDt": "2026-12-10",
+      "quantity": 1,
+      "retailPrice": 1190,
+      "commissionRub": 119,
+      "deliveryRub": 45,
+      "promoRub": 30,
+      "isCancel": false
+    },
+    {
+      "srid": "wb-7003",
+      "nmId": 88001,
+      "subject": "Товар А",
+      "docTypeName": "Продажа",
+      "saleDt": "2026-12-12",
+      "quantity": 2,
+      "retailPrice": 1490,
+      "commissionRub": 298,
+      "deliveryRub": 90,
+      "promoRub": 60,
+      "isCancel": false
+    }
+  ],
+  "salesTotal": 5670
+}

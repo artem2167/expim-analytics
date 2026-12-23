@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EXPIM: управленческая аналитика</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">EXPIM</div>
+    <nav aria-label="Разделы">
+      <a href="#summary">Сводка</a>
+      <a href="#operations">Операции</a>
+      <a href="#stock">Остатки</a>
+      <a href="#sync">Загрузка</a>
+      <a href="#changes">Изменения</a>
+    </nav>
+    <div class="actions">
+      <button class="btn" data-open="receipt">Добавить поступление</button>
+      <button class="btn primary" data-open="sale">Добавить продажу</button>
+    </div>
+  </header>
+
+  <form class="period" id="period" aria-label="Период">
+    <div class="presets" role="group" aria-label="Быстрый выбор периода">
+      <button type="button" data-preset="all">Всё время</button>
+      <button type="button" data-preset="yesterday">Вчера</button>
+      <button type="button" data-preset="week">7 дней</button>
+      <button type="button" data-preset="month">Этот месяц</button>
+    </div>
+    <label>с <input type="date" name="date_from"></label>
+    <label>по <input type="date" name="date_to"></label>
+  </form>
+
+  <main id="view" tabindex="-1"></main>
+
+  <dialog id="details" class="drawer" aria-labelledby="details-title"></dialog>
+
+  <dialog id="receipt" class="modal" aria-labelledby="receipt-title">
+    <form>
+      <h2 id="receipt-title">Новое поступление</h2>
+      <label>Дата <input type="date" name="date" required></label>
+      <label>Товар <select name="product_id" required></select></label>
+      <label data-new-product hidden>Название нового товара
+        <input name="product_name" maxlength="120" autocomplete="off"></label>
+      <div class="pair">
+        <label>Количество, шт. <input type="number" name="quantity" min="1" max="1000000" step="1" required></label>
+        <label>Цена закупки за шт., ₽ <input type="number" name="unit_cost" min="0.01" max="100000000" step="0.01" required></label>
+      </div>
+      <p class="error" role="alert"></p>
+      <div class="buttons">
+        <button type="button" class="btn" data-close>Отмена</button>
+        <button class="btn primary">Добавить поступление</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="sale" class="modal" aria-labelledby="sale-title">
+    <form>
+      <h2 id="sale-title">Новая продажа</h2>
+      <div class="pair">
+        <label>Дата <input type="date" name="date" required></label>
+        <label>Площадка <select name="marketplace_id" required></select></label>
+      </div>
+      <label>Товар <select name="product_id" required></select></label>
+      <div class="pair">
+        <label>Количество, шт. <input type="number" name="quantity" min="1" max="1000000" step="1" required></label>
+        <label>Цена за единицу, ₽ <input type="number" name="unit_price" min="0.01" max="100000000" step="0.01" required></label>
+      </div>
+      <fieldset>
+        <legend>Расходы на всю продажу, ₽</legend>
+        <label>Комиссия <input type="number" name="commission" min="0" max="100000000" step="0.01" value="0" required></label>
+        <label>Логистика <input type="number" name="logistics" min="0" max="100000000" step="0.01" value="0" required></label>
+        <label>Реклама <input type="number" name="ads" min="0" max="100000000" step="0.01" value="0" required></label>
+      </fieldset>
+      <p class="hint">Себестоимость посчитается сама по FIFO.</p>
+      <p class="error" role="alert"></p>
+      <div class="buttons">
+        <button type="button" class="btn" data-close>Отмена</button>
+        <button class="btn primary">Добавить продажу</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="return" class="modal" aria-labelledby="return-title">
+    <form>
+      <h2 id="return-title">Возврат</h2>
+      <p class="hint" data-sale></p>
+      <input type="hidden" name="sale_id">
+      <div class="pair">
+        <label>Дата возврата <input type="date" name="date" required></label>
+        <label>Количество, шт. <input type="number" name="quantity" min="1" step="1" required></label>
+      </div>
+      <label>Состояние товара <select name="resellable">
+        <option value="true">Годный, вернулся в остаток</option>
+        <option value="false">Брак, стоимость в потерях</option></select></label>
+      <div class="pair">
+        <label>Площадка вернула комиссию, ₽ <input type="number" name="commission_refund" min="0" max="100000000" step="0.01" value="0" required></label>
+        <label>Обратная логистика, ₽ <input type="number" name="logistics" min="0" max="100000000" step="0.01" value="0" required></label>
+      </div>
+      <p class="error" role="alert"></p>
+      <div class="buttons">
+        <button type="button" class="btn" data-close>Отмена</button>
+        <button class="btn primary">Добавить возврат</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
